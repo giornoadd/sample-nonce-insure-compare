@@ -1,0 +1,3 @@
+# 0001. Multi-Nonce Session Pool
+
+To support secure anti-replay bot verification on form submissions without breaking multi-tab browsing, we decided to separate the browser session from the single-use cryptographic challenges (Nonces). A session is identified strictly by an HttpOnly cookie (`session_id`) and maintains a FIFO pool of up to 5 concurrent active nonces. Nonces are validated and consumed immediately at the NestJS Guard level, and any new rotated nonces are returned to the client in both successful and error responses via a unified Interceptor and Exception Filter to ensure reliable state recovery.

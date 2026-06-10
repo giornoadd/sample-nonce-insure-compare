@@ -1,0 +1,17 @@
+{
+  "name": "sample-nonce-form-submit",
+  "version": "1.0.0",
+  "description": "Sample project demonstrating Next.js + NestJS form submission with session_id nonce verification for bot protection",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --names \"NEST,NEXT\" --prefix-colors \"yellow,cyan\" \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run start:dev",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && npm run build",
+    "build": "npm run build:backend && npm run build:frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
